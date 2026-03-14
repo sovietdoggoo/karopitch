@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Karo Pitch – Pitch Your Startup to India’s Top Investors</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050712;
+      --bg-soft: #0b0f1c;
+      --card: #0f1424;
+      --accent: #ff6b35;
+      --accent-soft: #ffb38a;
+      --accent-alt: #4f46e5;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to right,
+        rgba(2, 6, 23, 0.95),
+        rgba(15, 23, 42, 0.9)
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: radial-gradient(circle at top left, #ffb38a, #ff6b35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border-radius: 8px;
+      border: 2px solid rgba(15, 23, 42, 0.85);
+      transform: rotate(-12deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(249, 250, 251, 0.75);
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 22px;
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.4);
+      background: transparent;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease-out, color 0.18s ease-out,
+        transform 0.18s ease-out;
+    }
+
+    .nav-cta:hover {
+      background: rgba(248, 250, 252, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.95);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      position: relative;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 2px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      transition: transform 0.2s ease, top 0.2s ease;
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      top: 5px;
+    }
+
+    .nav-toggle.active span {
+      background: transparent;
+    }
+
+    .nav-toggle.active span::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle.active span::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        inset: 56px 0 auto 0;
+        background: rgba(15, 23, 42, 0.97);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.75rem 1.5rem 1.25rem;
+        transform: translateY(-110%);
+        opacity: 0;
+        pointer-events: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      }
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .nav-cta {
+        width: 100%;
+        text-align: center;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
+    }
+
+    main {
+      padding-bottom: 4rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 3rem 0;
+      }
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-soft);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-heading {
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-intro {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 40rem;
+      margin-bottom: 1.6rem;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-top: 3.5rem;
+      background:
+        radial-gradient(circle at top left, rgba(79, 70, 229, 0.35), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(248, 113, 113, 0.22), transparent 55%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.7);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.4);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 3.1vw + 1.3rem, 3.4rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      color: var(--accent-soft);
+    }
+
+    .hero-subtext {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.85rem 1.7rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out,
+        background 0.16s ease-out, color 0.16s ease-out, border-color 0.16s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      color: #020617;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(248, 250, 252, 0.75);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .hero-meta span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.85);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #1f2937, #020617 62%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .hero-card-badge {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fef9c3;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-card-body {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-card-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-pill-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+    }
+
+    .hero-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      gap: 2.4rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .how-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .how-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .step-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top left, var(--accent-soft), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #020617;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .investors-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .investors-band {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .logo-pill {
+      flex: 0 0 auto;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .startup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 960px) {
+      .startup-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .startup-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .startup-card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 1rem 1.1rem;
+      font-size: 0.86rem;
+    }
+
+    .startup-name {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .startup-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-chip {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .final-cta {
+      text-align: center;
+      padding: 3.2rem 1.5rem 3.4rem;
+      background: radial-gradient(circle at top, #1d253b, #020617 58%);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .final-cta h2 {
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .final-cta p {
+      max-width: 34rem;
+      margin: 0 auto 1.6rem;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .final-cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    footer {
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(30, 64, 175, 0.5);
+      background: #020617;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Modal */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: #020617;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.95);
+      padding: 1.5rem 1.6rem 1.7rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .modal p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: #020617;
+      color: var(--text-main);
+      font: inherit;
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .field textarea {
+      min-height: 70px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    .modal-footer {
+      margin-top: 0.9rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-sm {
+      padding: 0.6rem 1.3rem;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Karo Pitch</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+          <a href="#about-pitch">About</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#who-can-apply">Who Can Apply</a>
+          <a href="#investors">Investors</a>
+          <a href="#featured">Startups</a>
+          <a href="#about-karostartup">KaroStartup</a>
+          <button class="nav-cta" onclick="scrollToSection('cta')">
+            Apply Now
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="badge">
+              <span class="badge-dot"></span>
+              India-wide Pitch Platform for Founders
+            </div>
+            <h1 class="hero-title">
+              Pitch Your <span>Startup</span> to India’s Top Investors.
+            </h1>
+            <p class="hero-subtext">
+              Karo Pitch is where founders from across India pitch their startups,
+              tell their story, and unlock funding from a curated network of
+              angels, micro‑VCs, and ecosystem partners.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="scrollToSection('cta')">
+                Apply to Pitch
+              </button>
+              <button class="btn btn-ghost" onclick="scrollToSection('featured')">
+                Explore Startups
+              </button>
+            </div>
+            <div class="hero-meta">
+              <span>Curated pitch events</span>
+              <span>Bharat‑focused founders</span>
+              <span>Backed by KaroStartup</span>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="Karo Pitch snapshot">
+            <div class="hero-card-header">
+              <div class="hero-card-title">Karo Pitch Cohort</div>
+              <div class="hero-card-badge">Applications open</div>
+            </div>
+            <p class="hero-card-body">
+              Designed for early‑stage and growth‑stage startups across Bharat,
+              Karo Pitch connects high‑potential founders with investors who are
+              actively looking for the next big story.
+            </p>
+            <div class="hero-card-stats">
+              <div>
+                <div class="stat-label">Focus</div>
+                <div class="stat-value">D2C, MSME, SaaS & Bharat</div>
+              </div>
+              <div>
+                <div class="stat-label">Format</div>
+                <div class="stat-value">Curated online + offline pitches</div>
+              </div>
+              <div>
+                <div class="stat-label">For founders</div>
+                <div class="stat-value">Tier 1–3 cities across India</div>
+              </div>
+              <div>
+                <div class="stat-label">Powered by</div>
+                <div class="stat-value">KaroStartup media & community</div>
+              </div>
+            </div>
+            <div class="hero-pill-row">
+              <span class="hero-pill">Live investor Q&A</span>
+              <span class="hero-pill">Discovery & visibility</span>
+              <span class="hero-pill">Warm intros & follow‑ups</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Karo Pitch -->
+    <section id="about-pitch">
+      <div class="container">
+        <div class="split-grid">
+          <div>
+            <div class="section-kicker">About Karo Pitch</div>
+            <h2 class="section-heading">
+              A platform where Bharat’s founders meet serious investors.
+            </h2>
+            <p class="section-intro">
+              Thousands of founders across Bharat are building incredible
+              products and profitable businesses, but most never get a clear path
+              to investors. Karo Pitch is built to bridge that gap.
+            </p>
+            <p style="color: var(--text-muted); font-size:0.94rem; margin-bottom:0.9rem;">
+              Karo Pitch is a curated pitch and discovery platform by
+              KaroStartup that brings founders from Tier 1, 2 and 3 cities onto
+              a single stage. Startups share their story, traction and ask in
+              front of investors who are actively exploring the next wave of
+              companies from India.
+            </p>
+            <p style="color: var(--text-muted); font-size:0.94rem;">
+              Through pitch days, digital showcases and the reach of
+              KaroStartup’s founder community, Karo Pitch helps promising teams
+              turn visibility into conversations, and conversations into
+              funding.
+            </p>
+          </div>
+          <aside class="card">
+            <h3 style="font-size:0.98rem; margin-bottom:0.5rem;">
+              Why Karo Pitch exists
+            </h3>
+            <p>
+              Many founders build in silence without networks, intros or media
+              coverage. At the same time, investors are constantly looking for
+              credible, execution‑focused teams beyond the usual metros.
+            </p>
+            <p style="margin-top:0.7rem;">
+              Karo Pitch was created to:
+            </p>
+            <ul style="margin-top:0.5rem; padding-left:1.1rem; font-size:0.9rem;">
+              <li>Surface high‑potential founders from across Bharat.</li>
+              <li>Create a repeatable, structured way to pitch and get feedback.</li>
+              <li>Use KaroStartup’s media reach to amplify these founders.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-kicker">How it works</div>
+        <h2 class="section-heading">
+          A simple, clear path from application to funding.
+        </h2>
+        <p class="section-intro">
+          Karo Pitch runs on a four‑step process that respects founders’ time,
+          gives investors context, and creates a repeatable pitch experience for
+          every cohort.
+        </p>
+
+        <div class="how-grid">
+          <div class="step-card">
+            <div class="step-icon">1</div>
+            <div class="step-title">Apply with your pitch deck</div>
+            <p>
+              Share your startup story, traction, and funding ask in a concise
+              online application with your deck attached.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">2</div>
+            <div class="step-title">Get shortlisted by KaroStartup</div>
+            <p>
+              Our team reviews submissions and selects startups based on clarity
+              of problem, execution and market potential.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">3</div>
+            <div class="step-title">Pitch live to investors</div>
+            <p>
+              Present your startup live to a curated investor panel, followed by
+              Q&amp;A and warm introductions.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">4</div>
+            <div class="step-title">Raise funding and scale</div>
+            <p>
+              Turn investor interest into term sheets, partnerships and support
+              from the broader founder community.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who Can Apply -->
+    <section id="who-can-apply">
+      <div class="container">
+        <div class="section-kicker">Who can apply</div>
+        <h2 class="section-heading">
+          Built for real businesses across Bharat.
+        </h2>
+        <p class="section-intro">
+          Karo Pitch is sector‑agnostic but specifically designed for founders
+          building meaningful, scalable businesses across India.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">D2C brands</span>
+          <span class="pill">Consumer startups</span>
+          <span class="pill">MSMEs</span>
+          <span class="pill">SaaS startups</span>
+          <span class="pill">Manufacturing businesses</span>
+          <span class="pill">Bharat‑focused startups</span>
+          <span class="pill">Social impact &amp; climate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investors -->
+    <section id="investors">
+      <div class="container">
+        <div class="section-kicker">Investors</div>
+        <div class="investors-band">
+          <div>
+            <h2 class="section-heading">
+              Meet investors looking for the next big startup.
+            </h2>
+            <p class="section-intro">
+              Every Karo Pitch cohort brings together investors who are ready to
+              discover and support the next wave of founders from India’s
+              emerging startup hubs.
+            </p>
+            <p style="color: var(--text-muted); font-size:0.94rem;">
+              From operator‑angels and micro‑VCs to family offices and networks,
+              Karo Pitch is designed so that both founders and investors arrive
+              prepared, aligned and focused on building long‑term relationships.
+            </p>
+          </div>
+          <aside>
+            <div class="card">
+              <p style="font-size:0.83rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--text-muted); margin-bottom:0.7rem;">
+                Investor profiles (sample)
+              </p>
+              <div class="logo-row">
+                <span class="logo-pill">Angel networks</span>
+                <span class="logo-pill">Micro VC funds</span>
+                <span class="logo-pill">Family offices</span>
+                <span class="logo-pill">Operator‑angels</span>
+                <span class="logo-pill">Sector experts</span>
+              </div>
+              <p style="margin-top:1rem; font-size:0.88rem;">
+                This demo uses placeholder profiles. In the live product,
+                investors can be showcased with logos, stages, and preferred
+                sectors.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Startups -->
+    <section id="featured">
+      <div class="container">
+        <div class="section-kicker">Featured startups</div>
+        <h2 class="section-heading">
+          Startups you might see on the Karo Pitch stage.
+        </h2>
+        <p class="section-intro">
+          These are example profiles to demonstrate how startups can be
+          showcased to investors and the broader ecosystem.
+        </p>
+
+        <div class="startup-grid">
+          <article class="startup-card">
+            <div class="startup-name">GrainLink</div>
+            <div class="startup-tag">Bharat‑focused · AgriTech</div>
+            <p>
+              A supply‑chain platform helping small farmers in Tier 2 &amp; 3
+              cities sell directly to urban retailers with better margins and
+              predictable demand.
+            </p>
+          </article>
+
+          <article class="startup-card">
+            <div class="startup-name">ShopSutra</div>
+            <div class="startup-tag">D2C · Consumer</div>
+            <p>
+              A D2C brand bringing affordable, high‑quality ethnic wear from
+              local artisans to customers across India through a digital‑first
+              storefront.
+            </p>
+          </article>
+
+          <article class="startup-card">
+            <div class="startup-name">LedgerFlow</div>
+            <div class="startup-tag">SaaS · MSME</div>
+            <p>
+              Simple, GST‑ready invoicing and cash‑flow tracking software that
+              helps small businesses understand their numbers and get paid on
+              time.
+            </p>
+          </article>
+
+          <article class="startup-card">
+            <div class="startup-name">NirmaanWorks</div>
+            <div class="startup-tag">Manufacturing · SME</div>
+            <p>
+              A platform that digitises orders, quality checks and payments for
+              small manufacturing units serving domestic and export clients.
+            </p>
+          </article>
+
+          <article class="startup-card">
+            <div class="startup-name">SwasthSetu</div>
+            <div class="startup-tag">HealthTech · Bharat</div>
+            <p>
+              A clinic‑first platform connecting local doctors and patients with
+              affordable diagnostics and tele‑consultation services in small
+              towns.
+            </p>
+          </article>
+
+          <article class="startup-card">
+            <div class="startup-name">EcoKart</div>
+            <div class="startup-tag">Consumer · Climate</div>
+            <p>
+              A curated marketplace for sustainable, verified eco‑friendly
+              products from Indian brands, targeting conscious young consumers.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About KaroStartup -->
+    <section id="about-karostartup">
+      <div class="container">
+        <div class="split-grid">
+          <div>
+            <div class="section-kicker">About KaroStartup</div>
+            <h2 class="section-heading">
+              A startup media and community platform powering Karo Pitch.
+            </h2>
+            <p class="section-intro">
+              KaroStartup started as a student initiative and has grown into a
+              media and community platform that gives visibility to young
+              founders, startup stories and growth journeys across Bharat.[web:123][web:125]
+            </p>
+            <p style="color: var(--text-muted); font-size:0.94rem; margin-bottom:0.9rem;">
+              With thousands of startup features and stories published, and a
+              large founder and student community, KaroStartup connects
+              entrepreneurs, enablers and ecosystem partners on a single
+              platform.[web:123][web:124][web:128]
+            </p>
+            <p style="color: var(--text-muted); font-size:0.94rem;">
+              Karo Pitch extends this mission — from telling founder stories to
+              actively enabling funding conversations, pitch opportunities and
+              investor discovery for startups across India.[web:125][web:126]
+            </p>
+            <div class="stat-bar">
+              <span class="stat-chip">Thousands of startup stories published</span>
+              <span class="stat-chip">Large founder &amp; student community</span>
+              <span class="stat-chip">Media + community + pitch platform</span>
+            </div>
+          </div>
+          <aside class="card">
+            <h3 style="font-size:0.98rem; margin-bottom:0.5rem;">
+              Why this matters for founders
+            </h3>
+            <p>
+              Being backed by KaroStartup means Karo Pitch does more than run a
+              single event. Founders benefit from:
+            </p>
+            <ul style="margin-top:0.6rem; padding-left:1.1rem; font-size:0.9rem;">
+              <li>Media visibility through startup stories and features.</li>
+              <li>Access to a wider founder and student community.</li>
+              <li>Ongoing discovery by investors and ecosystem partners.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="cta">
+      <div class="container">
+        <div class="final-cta">
+          <h2>Ready to Pitch Your Startup?</h2>
+          <p>
+            Whether you are a D2C brand, SaaS product, MSME, manufacturing
+            business or a Bharat‑focused startup, Karo Pitch is your gateway to
+            investors and a community that wants you to win.
+          </p>
+          <div class="final-cta-actions">
+            <button class="btn btn-primary" onclick="openModal('apply')">
+              Apply Now
+            </button>
+            <button class="btn btn-ghost" onclick="openModal('partner')">
+              Partner With Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Apply / Partner Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Apply to Pitch</div>
+        <button class="modal-close" type="button" onclick="closeModal()">&times;</button>
+      </div>
+      <p id="modalSubtitle">
+        Share a few details about your startup so we can understand if Karo Pitch is the right fit.
+      </p>
+      <form id="modalForm" onsubmit="handleFormSubmit(event)">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Founder name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field" id="startupNameField">
+          <label for="startup">Startup name</label>
+          <input id="startup" name="startup" type="text" placeholder="Your startup" />
+        </div>
+        <div class="field" id="roleField">
+          <label for="role">How do you want to partner?</label>
+          <select id="role" name="role">
+            <option value="investor">Investor</option>
+            <option value="ecosystem">Ecosystem partner</option>
+            <option value="sponsor">Sponsor</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="details">Short note</label>
+          <textarea id="details" name="details" placeholder="Tell us about your startup or partnership interest"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Karo Pitch · Demo landing page concept.</span>
+        <span>Powered by KaroStartup’s founder community.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const startupNameField = document.getElementById("startupNameField");
+    const roleField = document.getElementById("roleField");
+    const modalForm = document.getElementById("modalForm");
+
+    navToggle.addEventListener("click", () => {
+      navToggle.classList.toggle("active");
+      navLinks.classList.toggle("open");
+    });
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 72,
+        behavior: "smooth",
+      });
+    }
+
+    function openModal(type) {
+      // reset form
+      modalForm.reset();
+
+      if (type === "apply") {
+        modalTitle.textContent = "Apply to Pitch";
+        modalSubtitle.textContent =
+          "Share a few details about your startup so we can understand if Karo Pitch is the right fit.";
+        startupNameField.style.display = "block";
+        roleField.style.display = "none";
+      } else {
+        modalTitle.textContent = "Partner With Karo Pitch";
+        modalSubtitle.textContent =
+          "Tell us how you would like to collaborate as an investor, ecosystem partner, or sponsor.";
+        startupNameField.style.display = "none";
+        roleField.style.display = "block";
+      }
+
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      // For this demo, just show an alert and close. In real use, you’d send this data to a backend.
+      alert("Thank you! Your details have been recorded for this demo.");
+      closeModal();
+    }
+
+    // Close modal when clicking outside it
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    // ESC key to close modal
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
